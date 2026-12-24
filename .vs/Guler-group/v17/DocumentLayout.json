@@ -36,8 +36,15 @@
               "RelativeDocumentMoniker": "include\\User.h",
               "ToolTip": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\User.h",
               "RelativeToolTip": "include\\User.h",
+<<<<<<< HEAD
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-12-24T09:29:38.507Z"
+=======
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-24T09:29:38.507Z",
+              "EditorCaption": ""
+>>>>>>> Header
             },
             {
               "$type": "Document",
@@ -49,7 +56,12 @@
               "RelativeToolTip": "include\\Student.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+<<<<<<< HEAD
               "WhenOpened": "2026-12-24T09:29:35.965Z"
+=======
+              "WhenOpened": "2026-12-24T09:29:35.965Z",
+              "EditorCaption": ""
+>>>>>>> Header
             },
             {
               "$type": "Bookmark",

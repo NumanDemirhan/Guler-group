@@ -3,12 +3,33 @@
   "WorkspaceRootPath": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\",
   "Documents": [
     {
+<<<<<<< HEAD
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\User.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\User.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\Student.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\Student.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+=======
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\MenuItem.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\MenuItem.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\InputHelper.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\InputHelper.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\Templates.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\Templates.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\SystemException.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\SystemException.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\Menu.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\Menu.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+>>>>>>> Header
     }
   ],
   "DocumentGroupContainers": [
@@ -31,6 +52,7 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+<<<<<<< HEAD
               "Title": "User.h",
               "DocumentMoniker": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\User.h",
               "RelativeDocumentMoniker": "include\\User.h",
@@ -39,11 +61,22 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-12-24T09:29:38.507Z",
+=======
+              "Title": "MenuItem.h",
+              "DocumentMoniker": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\MenuItem.h",
+              "RelativeDocumentMoniker": "include\\MenuItem.h",
+              "ToolTip": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\MenuItem.h",
+              "RelativeToolTip": "include\\MenuItem.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-24T09:18:36.208Z",
+>>>>>>> Header
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+<<<<<<< HEAD
               "Title": "Student.h",
               "DocumentMoniker": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\Student.h",
               "RelativeDocumentMoniker": "include\\Student.h",
@@ -55,6 +88,57 @@
               "EditorCaption": ""
             },
             {
+=======
+              "Title": "InputHelper.h",
+              "DocumentMoniker": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\InputHelper.h",
+              "RelativeDocumentMoniker": "include\\InputHelper.h",
+              "ToolTip": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\InputHelper.h",
+              "RelativeToolTip": "include\\InputHelper.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-24T09:17:50.876Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Templates.h",
+              "DocumentMoniker": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\Templates.h",
+              "RelativeDocumentMoniker": "include\\Templates.h",
+              "ToolTip": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\Templates.h",
+              "RelativeToolTip": "include\\Templates.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-24T09:17:44.238Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SystemException.h",
+              "DocumentMoniker": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\SystemException.h",
+              "RelativeDocumentMoniker": "include\\SystemException.h",
+              "ToolTip": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\SystemException.h",
+              "RelativeToolTip": "include\\SystemException.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-24T09:07:09.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Menu.h",
+              "DocumentMoniker": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\Menu.h",
+              "RelativeDocumentMoniker": "include\\Menu.h",
+              "ToolTip": "C:\\Users\\mertk\\Documents\\GitHub\\Guler-group\\include\\Menu.h",
+              "RelativeToolTip": "include\\Menu.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-24T09:06:18.023Z"
+            },
+            {
+>>>>>>> Header
               "$type": "Bookmark",
               "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
             },
