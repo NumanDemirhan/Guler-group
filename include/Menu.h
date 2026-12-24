@@ -1,3 +1,10 @@
+/*
+ * Dosya: Menu.h
+ * Yazar: Mert Kaan Eroglu
+ * Tarih: 24.12.2026
+ */
+
+
 #ifndef MENU_H
 #define MENU_H
 #include "MenuItem.h"

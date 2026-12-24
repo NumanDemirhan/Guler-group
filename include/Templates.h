@@ -1,3 +1,11 @@
+/*
+ * Dosya: Templates.h
+ * Yazar: Mert Kaan Eroglu
+ * Tarih: 24.12.2026
+ */
+
+
+
 #ifndef TEMPLATES_H
 #define TEMPLATES_H
 

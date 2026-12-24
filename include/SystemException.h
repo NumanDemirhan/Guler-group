@@ -1,3 +1,10 @@
+/*
+ * Dosya: SystemException.h
+ * Yazar: Mert Kaan Eroglu
+ * Tarih: 24.12.2026
+ */
+
+
 #ifndef SYSTEMEXCEPTION_H
 #define SYSTEMEXCEPTION_H
 
