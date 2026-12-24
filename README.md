@@ -1,4 +1,4 @@
-# G-ler-group
+# Guler-group
 # Ders ve Not Yönetim Sistemi
 
 ## Derleme ve Çalıştırma
