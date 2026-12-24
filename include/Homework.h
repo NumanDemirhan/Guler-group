@@ -2,7 +2,6 @@
  * Dosya: Homework.h
  * Yazar: Numan Demirhan
  * Tarih: 24.12.2026
- * Aciklama: Belirli bir maxScore uzerinden notlandirilan Homework sinifi.
  */
 
 #ifndef HOMEWORK_H

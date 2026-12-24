@@ -2,7 +2,6 @@
  * Dosya: PassFailGrading.h
  * Yazar: Numan Demirhan
  * Tarih: 24.12.2026
- * Aciklama: YT (yeterli) / YZ (yetersiz) donduren PassFailGrading strateji sinifi.
  */
 
 #ifndef PASS_FAIL_GRADING_H

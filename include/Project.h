@@ -2,7 +2,6 @@
  * Dosya: Project.h
  * Yazar: Numan Demirhan
  * Tarih: 24.12.2026
- * Aciklama: 100 uzerinden notlandirilan ve bonus puani destekleyen Project sinifi.
  */
 
 #ifndef PROJECT_H

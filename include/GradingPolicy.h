@@ -2,7 +2,6 @@
  * Dosya: GradingPolicy.h
  * Yazar: Numan Demirhan
  * Tarih: 24.12.2026
- * Aciklama: Strategy Pattern icin abstract notlandirma politikasi arayuzu.
  */
 
 #ifndef GRADING_POLICY_H

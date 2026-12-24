@@ -3,7 +3,6 @@
  * Sýnýf   : Assessment (abstract base class)
  * Yazar   : Numan Demirhan
  * Tarih   : 24.12.2026
- * Açýklama: Dersin notlandýrýlan bileþenleri için soyut temel sýnýf tanýmý.
  */
 
 #ifndef ASSESSMENT_H

@@ -2,7 +2,6 @@
  * Dosya: Exam.h
  * Yazar: Numan Demirhan
  * Tarih: 24.12.2026
- * Aciklama: 100 uzerinden notlandirilan ve asgari gecme puani olabilen Exam sinifi.
  */
 
 #ifndef EXAM_H
