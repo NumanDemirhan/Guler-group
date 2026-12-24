@@ -13,7 +13,7 @@
 class MenuItem {
 private:
 	std::string label;
-	function<void()> action; //Parametre almayan ve deðer döndürmeyen bir fonksiyon tutar
+	std::function<void()> action; //Parametre almayan ve deðer döndürmeyen bir fonksiyon tutar
 public:
 	std::string getLabel();
 	void execute();
