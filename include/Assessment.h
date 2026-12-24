@@ -1,9 +1,9 @@
 /*
  * Dosya   : Assessment.h
- * SÄ±nÄ±f   : Assessment (abstract base class)
+ * Sınıf   : Assessment (abstract base class)
  * Yazar   : Numan Demirhan
  * Tarih   : 24.12.2026
- * AÃ§Ä±klama: Dersin notlandÄ±rÄ±lan bileÅŸenleri iÃ§in soyut temel sÄ±nÄ±f tanÄ±mÄ±.
+ * Açıklama: Dersin notlandırılan bileşenleri için soyut temel sınıf tanımı.
  */
 
 #ifndef ASSESSMENT_H
@@ -18,12 +18,12 @@ private:
 
 public:
     Assessment(const std::string& name, double weight);
-    virtual ~Assessment() = default;
+    virtual ~Assessment() = default; //bellek sızıntısını önlemek için sanal destructor yaptık 
 
     std::string getName() const;
     double getWeight() const;
 
-    virtual double getMaxScore() const = 0;
+    virtual double getMaxScore() const = 0; //saf sanal oldukları için assesment nesnesi oluşturulamaz.
     virtual void validateScore(double score) const;
     virtual double contribution(double score) const = 0;
 
@@ -31,3 +31,4 @@ public:
 };
 
 #endif
+
