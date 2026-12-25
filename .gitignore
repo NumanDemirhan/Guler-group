@@ -1,5 +1,32 @@
+# Derleme çıktıları (GCC / Makefile / MSVC)
 *.o
+*.obj
 *.exe
-build/
-.vscode/
+*.out
+*.pdb
+*.idb
+*.ilk
+*.tlog
+*.log
+*.recipe
+*.lastbuildstate
+*.ipch
 ders_sistemi
+
+# Build & IDE klasörleri
+build/
+x64/
+x86/
+Debug/
+Release/
+Guler-group/
+.vs/
+.vscode/
+
+# Visual Studio proje & solution dosyaları
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
