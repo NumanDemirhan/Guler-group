@@ -6,4 +6,4 @@
 
 #include "GradingPolicy.h"
 
-
+ // virtual ~GradingPolicy() = default; GradingPolicy.h icinde tanimlandigi icin burada tekrar yazilmadi.
