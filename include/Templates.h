@@ -11,8 +11,8 @@
 
 #include <string>
 #include "SystemException.h"
-// Ayný mantýðý int, double, float gibi farklý veri tipleriyle tekrar yazmadan kullanmayý saðlar.
-// Verilen deðerin pozitif (0'dan büyük) olduðunu doðrular; deðilse hata fýrlatýr
+// Ayni mantigi int, double, float gibi farkli veri tipleriyle tekrar yazmadan kullanmayi saglar.
+// Verilen degerin pozitif (0'dan buyuk) olduðunu dogrular, degilse hata firlatir
 template <typename T> 
 void validatePositive(T v, const std::string& name) {
     if (v <= 0) {

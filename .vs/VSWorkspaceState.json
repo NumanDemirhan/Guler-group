@@ -1,7 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\include"
+    "\\include",
+    "\\src"
   ],
+  "SelectedNode": "\\src\\InputHelper.cpp",
   "PreviewInSolutionExplorer": false
 }

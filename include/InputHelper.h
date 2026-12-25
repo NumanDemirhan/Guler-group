@@ -17,4 +17,4 @@ public:
 	std::string readLine();
 };
 
-#ifndef
+#endif

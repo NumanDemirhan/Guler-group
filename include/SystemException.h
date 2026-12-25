@@ -11,7 +11,7 @@
 #include <stdexcept>
 #include <string>
 
-// Sistem hatalarýný yönetmek için std::runtime_error'dan public kalýtým alýr
+// Sistem hatalarini yonetmek icin std::runtime_error'dan public kalitim alir
 class SystemException : public std::runtime_error {
 public:
     explicit SystemException(const std::string& message)
