@@ -11,7 +11,10 @@
 
 class GradingPolicy {
 public:
-    virtual ~GradingPolicy();
+    //GradingPolicy(); Bir deðiþken olmadýðý için baþlatýlacak bir þey de yok o yüzden constructora gerek de yok
+
+    virtual ~GradingPolicy() = default;// Assessmentdaki gibi bellek sýzýntýsýný önlemek için sanal destructor yaptýk 
+                                    //default sayesinde cppde yazmama gerek kalmadý ayrýca otomatik üretti
 
     virtual std::string letterFor(double average, bool passed) const = 0;
 

@@ -18,6 +18,7 @@ public:
 
     double getMaxScore() const override;
     double contribution(double score) const override;
+    //ispassing ve validatescore assessmentdan kullanýlýr
 };
 
 #endif

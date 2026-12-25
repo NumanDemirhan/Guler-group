@@ -14,12 +14,14 @@ private:
     double minScore;
 
 public:
-    Exam(const std::string& name, double weight, double minScoreVal = 0.0);
+    Exam(const std::string& name, double weight, double minScoreVal = 0.0); //stringin kopyalanmamasý içi referansýný aldýk
+                                                                            // min score verilmezse 0 alýyoruz
 
     double getMinScore() const;
     double getMaxScore() const override;
     double contribution(double score) const override;
-    bool isPassing(double score) const override;
+    bool isPassing(double score) const override; // ovverride olma sebebi minscore kullanmamýz ve 
+                                                //assessmentdaki is passing ile farklý olmalarý ve onu ezmesi
 };
 
 #endif
