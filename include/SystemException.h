@@ -1,1 +1,20 @@
-#pragma once
+/*
+ * Dosya: SystemException.h
+ * Yazar: Mert Kaan Eroglu
+ * Tarih: 24.12.2026
+ */
+
+#ifndef SYSTEMEXCEPTION_H
+#define SYSTEMEXCEPTION_H
+
+#include <stdexcept>
+#include <string>
+
+ // Sistem hatalarini yonetmek icin std::runtime_error'dan public kalitim alir.
+class SystemException : public std::runtime_error {
+public:
+    explicit SystemException(const std::string& msg);
+    const char* what() const noexcept override;
+};
+
+#endif
