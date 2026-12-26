@@ -30,6 +30,8 @@ Course::Course(int courseID,
     instructor(instructor),
     policy(policy) {
     if (credits <= 0 || capacity <= 0) {
+        delete this->policy;
+        this->policy = nullptr;
         throw SystemException("Kredi ve kontenjan 0'dan buyuk olmalidir.");
     }
 }
