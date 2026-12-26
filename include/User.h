@@ -1,6 +1,12 @@
 #ifndef USER_H
 #define USER_H
 #include <string>
+/*
+* Dosya : User.h
+* Yazar : Eren Vatansevdim
+* Tarih : 26.12.2026
+*/
+class Department;
 class User {
 private:
 	int userID;
@@ -8,11 +14,33 @@ private:
 	std::string username;
 	std::string password;
 public:
+	User(int _userID, const std::string& _name, const std::string& _username, const std::string& _password);
+	
+	//Get Functions
+	
 	int getID()const;
-	bool checkAccount(std::string& Username, std::string& pass);
-	virtual std::string getRole() = 0;
-	virtual void  showMenu(Departmant& dept) = 0;
-	virtual void printProperties() = 0;
+	std::string getName()const;
+	std::string getUsername()const;
+	//getPassword fonksiyonu eklememe sebebim Allttaki checkAccount fonksiyonununda kullanmamdýr ekstradan get olarak acmýyorum þifreleri.
+
+	
+	// Set Functions
+	//Burada setID fonksiyonu eklemedim çünkü herkesin kendi ID si var ekstradan eklerken bunlarýn cakýsma ihtimalinden dolayý eklenmemiþtir.
+	void setName(const std::string& NewName);
+	void setUsername(const std::string& NewUsername);
+	void setPassword(const std::string& NewPassword);
+	
+	bool checkAccount(const std::string& Username,const std::string& pass)const;
+
+
+	virtual std::string getRole()const = 0;
+	virtual void  showMenu(Department& dept) = 0;
+	virtual void printProperties()const = 0;
+
+
+
+	//Destructor
+	virtual ~User();
 };
 
 #endif 
