@@ -9,6 +9,8 @@
 #include "SystemException.h"
 #include <cmath> // round icin eklendi
 
+using namespace std;
+
  // constructor: ogrenciyi atar, bossa hata firlatir; ortalama ve harf notunu baslangic degerine ceker
 Enrollment::Enrollment(Student* student)
     : student(student), average(0.0), letterGrade("") {

@@ -14,6 +14,8 @@
 #include <iomanip>
 #include <cmath>
 
+using namespace std;
+
 Course::Course(int courseID,
     const string& name,
     int credits,

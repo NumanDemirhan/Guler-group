@@ -1,18 +1,17 @@
 /*
  * Dosya: Course.h
  * Yazar: Ülkü Bideci
- * Tarih: 24.12.2026
+ * Tarih: 27.12.2026
  */
 
 #ifndef COURSE_H
 #define COURSE_H
 
+#include <cstddef> // std::size_t için eklendi
 #include <string>
 #include <vector>
 #include "CourseStatus.h"
 #include "Enrollment.h"
-
-using namespace std;
 
 class Instructor;
 class Student;
@@ -22,15 +21,15 @@ class GradingPolicy;
 class Course {
 private:
     int courseID;
-    string name;
+    std::string name;
     int credits;
     int capacity;
     CourseStatus status;
 
     Instructor* instructor;             // sadece işaretçi tutuyoruz, burada delete edilmiyor
-    vector<Assessment*> assessments;    // destructor'da silinecek
+    std::vector<Assessment*> assessments;    // destructor'da silinecek
     GradingPolicy* policy;              // destructor'da silinecek
-    vector<Enrollment> enrollments;
+    std::vector<Enrollment> enrollments;
 
     double totalWeight() const;
     Enrollment* findEnrollment(int studentID);
@@ -38,7 +37,7 @@ private:
 
 public:
     Course(int courseID,
-        const string& name,
+        const std::string& name,
         int credits,
         int capacity,
         Instructor* instructor,
@@ -51,13 +50,13 @@ public:
     ~Course();
 
     int getID() const;
-    const string& getName() const;
+    const std::string& getName() const;
     int getCredits() const;
     int getCapacity() const;
     CourseStatus getStatus() const;
     Instructor* getInstructor() const;
-    size_t getEnrollmentCount() const;
-    const vector<Assessment*>& getAssessments() const;
+    std::size_t getEnrollmentCount() const;
+    const std::vector<Assessment*>& getAssessments() const;
     const GradingPolicy* getPolicy() const;
 
     bool isStudentEnrolled(int studentID) const; // kredi hesabı için
