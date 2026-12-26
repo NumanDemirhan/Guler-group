@@ -7,15 +7,19 @@
 
 #ifndef MENUITEM_H
 #define MENUITEM_H
-#include <string>
+
 #include <functional>
+#include <string>
 
 class MenuItem {
 private:
-	std::string label;
-	std::function<void()> action; //Parametre almayan ve deger dondurmeyen bir fonksiyon tutar
-public:
-	std::string getLabel();
-	void execute();
+    std::string label;
+    std::function<void()> action; // Parametre almayan ve deger dondurmeyen komut
 
+public:
+    MenuItem(const std::string& label, std::function<void()> action);
+
+    std::string getLabel() const;
+    void execute() const;
 };
+#endif

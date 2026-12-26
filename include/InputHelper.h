@@ -8,13 +8,14 @@
 
 #ifndef INPUTHELPER_H
 #define INPUTHELPER_H
-#include <string> 
+
+#include <string>
 
 class InputHelper {
 public:
-	int readint();
-	double readDouble();
-	std::string readLine();
+    static int readInt();
+    static double readDouble();
+    static std::string readLine();
 };
 
 #endif
