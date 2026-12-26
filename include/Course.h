@@ -22,8 +22,7 @@ class GradingPolicy;
 class Course {
 private:
     int courseID;
-    string code;
-    string title;
+    string name;
     int credits;
     int capacity;
     CourseStatus status;
@@ -39,8 +38,7 @@ private:
 
 public:
     Course(int courseID,
-        const string& code,
-        const string& title,
+        const string& name,
         int credits,
         int capacity,
         Instructor* instructor,
@@ -53,8 +51,7 @@ public:
     ~Course();
 
     int getID() const;
-    const string& getCode() const;
-    const string& getTitle() const;
+    const string& getName() const;
     int getCredits() const;
     int getCapacity() const;
     CourseStatus getStatus() const;
