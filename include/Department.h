@@ -18,7 +18,7 @@ class Department {
 		std::vector<Course*> courses;
 	public:
 		Department(const std::string& _name); 
-		Department(const Department&) = delete;//ekstradan otomatikk copy constructor üretmesini engelliyoruz.
+		Department(const Department&) = delete;//ekstradan otomatik copy constructor üretmesini engelliyoruz.
 		Department& operator=(const Department&) = delete;
 		~Department();
 
