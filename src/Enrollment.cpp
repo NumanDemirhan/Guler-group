@@ -1,20 +1,23 @@
 /*
- * Dosya: Enrollment.cpp
- * Yazar: Ülkü Bideci
- * Tarih: 24.12.2026
+- Dosya: Enrollment.cpp
+- Yazar: Ulku Bideci
+- Tarih: 26.12.2026
  */
 
 #include "Enrollment.h"
 #include "Assessment.h"
-#include <cmath> //round icin eklendi
-#include <stdexcept> //throw icin eklendi
+#include "SystemException.h"
+#include <cmath> // round icin eklendi
 
- // constructor: öğrenciyi atar, ortalama ve harf notunu başlangıç değerine çeker
+ // constructor: ogrenciyi atar, bossa hata firlatir; ortalama ve harf notunu baslangic degerine ceker
 Enrollment::Enrollment(Student* student)
     : student(student), average(0.0), letterGrade("") {
+    if (student == nullptr) {
+        throw SystemException("Ogrenci bilgisi bos olamaz.");
+    }
 }
 
-// temel getter metotları
+// temel getter metotlari
 Student* Enrollment::getStudent() const {
     return student;
 }
@@ -31,8 +34,8 @@ const string& Enrollment::getLetterGrade() const {
     return letterGrade;
 }
 
-// startGrading cagrildiginda değerlendirme sayısı kadar yer acip hepsini 0.0 yapar
-// böylece girilmeyen notlar otomatik olarak 0 sayılır
+// startGrading cagrildiginda degerlendirme sayisi kadar yer acip hepsini 0.0 yapar
+// boylece girilmeyen notlar otomatik olarak 0 sayilir
 void Enrollment::resizeScores(size_t count) {
     scores.assign(count, 0.0);
 }
@@ -46,27 +49,27 @@ void Enrollment::setScore(int index, double score) {
     scores[index] = score;
 }
 
-// tüm değerlendirmelerin ağırlıklı katkısını toplayıp ortalamayı hesaplar
+// tum degerlendirmelerin agirlikli katkisini toplayip ortalamayi hesaplar
 double Enrollment::calculateAverage(const vector<Assessment*>& assessments) {
     double total = 0.0;
 
-    // her değerlendirmenin kendi contribution fonksiyonunu çağırıp toplama ekle
-    // size_t kullanmamın sebebi derlenen sisteme gore otomatik boyutlanması ve eleman sayisi icin kullanılıyo olusu
+    // her degerlendirmenin kendi contribution fonksiyonunu cagirip toplama ekle
+    // size_t kullanmamin sebebi derlenen sisteme gore otomatik boyutlanmasi ve eleman sayisi icin kullaniliyo olusu
     for (size_t i = 0; i < assessments.size() && i < scores.size(); ++i) {
         total += assessments[i]->contribution(scores[i]);
     }
 
-    // bonus puanlar yüzünden ortalama 100'ü geçerse 100'de sabitler
+    // bonus puanlar yuzunden ortalama 100'u gecerse 100'de sabitler
     if (total > 100.0) {
         total = 100.0;
     }
 
-    // ortalamayı 2 ondalık basamaga yuvarla ve kaydet
+    // ortalamayi 2 ondalik basamaga yuvarla ve kaydet
     average = round(total * 100.0) / 100.0;
     return average;
 }
 
-// kesinlestirme sırasında hesaplanan harf notunu atar
+// kesinlestirme sirasinda hesaplanan harf notunu atar
 void Enrollment::setLetterGrade(const string& grade) {
     letterGrade = grade;
 }

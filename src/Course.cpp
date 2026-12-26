@@ -1,7 +1,7 @@
 /*
- * Dosya: Course.cpp
- * Yazar: Ülkü Bideci
- * Tarih: 25.12.2026
+- Dosya: Course.cpp
+- Yazar: Ulku Bideci
+- Tarih: 26.12.2026
  */
 
 #include "Course.h"
@@ -9,10 +9,10 @@
 #include "Instructor.h"
 #include "Assessment.h"
 #include "GradingPolicy.h"
+#include "SystemException.h"
 #include <iostream>
 #include <iomanip>
 #include <cmath>
-#include <stdexcept>
 
 Course::Course(int courseID,
     const string& name,
@@ -28,11 +28,11 @@ Course::Course(int courseID,
     instructor(instructor),
     policy(policy) {
     if (credits <= 0 || capacity <= 0) {
-        throw invalid_argument("Kredi ve kontenjan 0'dan buyuk olmalidir.");
+        throw SystemException("Kredi ve kontenjan 0'dan buyuk olmalidir.");
     }
 }
 
-// sadece bu sınıfın sahip olduğu nesneleri temizliyoruz (instructor burada silinmez)
+// sadece bu sinifin sahip oldugu nesneleri temizliyoruz (instructor burada silinmez)
 Course::~Course() {
     for (Assessment* item : assessments) {
         delete item;
@@ -45,7 +45,7 @@ Course::~Course() {
     }
 }
 
-// ekli değerlendirmelerin toplam ağırlığını hesaplar
+// ekli degerlendirmelerin toplam agirligini hesaplar
 double Course::totalWeight() const {
     double weightSum = 0.0;
     for (const Assessment* item : assessments) {
@@ -54,7 +54,7 @@ double Course::totalWeight() const {
     return weightSum;
 }
 
-// öğrenciyi kayıt listesinde arar, bulamazsa nullptr döner
+// ogrenciyi kayit listesinde arar, bulamazsa nullptr doner
 Enrollment* Course::findEnrollment(int studentID) {
     for (Enrollment& rec : enrollments) {
         if (rec.getStudent()->getID() == studentID) {
@@ -115,16 +115,16 @@ bool Course::isStudentEnrolled(int studentID) const {
 
 void Course::addAssessment(Assessment* a) {
     if (status != CourseStatus::Open) {
-        throw runtime_error("Degerlendirme sadece Open durumundayken eklenir.");
+        throw SystemException("Degerlendirme sadece Open durumundayken eklenir.");
     }
     if (a == nullptr || a->getWeight() <= 0.0) {
-        throw invalid_argument("Gecersiz degerlendirme veya agirlik.");
+        throw SystemException("Gecersiz degerlendirme veya agirlik.");
     }
 
-    // ağırlık toplamı 100'ü aşmamalı
+    // agirlik toplami 100'u asmamali
     double updatedWeight = totalWeight() + a->getWeight();
     if (updatedWeight > 100.0 + 1e-6) {
-        throw runtime_error("Toplam agirlik 100'u gecemez.");
+        throw SystemException("Toplam agirlik 100'u gecemez.");
     }
 
     assessments.push_back(a);
@@ -132,13 +132,13 @@ void Course::addAssessment(Assessment* a) {
 
 void Course::setPolicy(GradingPolicy* p) {
     if (status != CourseStatus::Open) {
-        throw runtime_error("Politika sadece Open durumunda degistirilebilir.");
+        throw SystemException("Politika sadece Open durumunda degistirilebilir.");
     }
     if (p == nullptr) {
-        throw invalid_argument("Politika bos olamaz.");
+        throw SystemException("Politika bos olamaz.");
     }
 
-    // farklı bir politika geldiyse eskisini silip yenisini ata
+    // farkli bir politika geldiyse eskisini silip yenisini ata
     if (policy != p) {
         delete policy;
         policy = p;
@@ -147,16 +147,16 @@ void Course::setPolicy(GradingPolicy* p) {
 
 void Course::enroll(Student* s) {
     if (status != CourseStatus::Open) {
-        throw runtime_error("Kayit islemi sadece Open durumunda aciktir.");
+        throw SystemException("Kayit islemi sadece Open durumunda aciktir.");
     }
     if (s == nullptr) {
-        throw invalid_argument("Gecersiz ogrenci bilgisi.");
+        throw SystemException("Gecersiz ogrenci bilgisi.");
     }
     if (static_cast<int>(enrollments.size()) >= capacity) {
-        throw runtime_error("Kontenjan dolu.");
+        throw SystemException("Kontenjan dolu.");
     }
     if (isStudentEnrolled(s->getID())) {
-        throw runtime_error("Bu ogrenci derse zaten kayitli.");
+        throw SystemException("Bu ogrenci derse zaten kayitli.");
     }
 
     enrollments.push_back(Enrollment(s));
@@ -164,7 +164,7 @@ void Course::enroll(Student* s) {
 
 void Course::drop(int studentID) {
     if (status != CourseStatus::Open) {
-        throw runtime_error("Ders birakma sadece Open durumunda yapilabilir.");
+        throw SystemException("Ders birakma sadece Open durumunda yapilabilir.");
     }
 
     for (auto it = enrollments.begin(); it != enrollments.end(); ++it) {
@@ -174,19 +174,19 @@ void Course::drop(int studentID) {
         }
     }
 
-    throw runtime_error("Ogrenci kayit listesinde bulunamadi.");
+    throw SystemException("Ogrenci kayit listesinde bulunamadi.");
 }
 
-// not giriş aşamasına geçer (Open -> Grading)
+// not giris asamasina gecer (Open -> Grading)
 void Course::startGrading() {
     if (status != CourseStatus::Open) {
-        throw runtime_error("Not girisi sadece Open durumundan baslatilabilir.");
+        throw SystemException("Not girisi sadece Open durumundan baslatilabilir.");
     }
     if (fabs(totalWeight() - 100.0) > 1e-6) {
-        throw runtime_error("Not girisi icin agirlik toplami tam 100 olmalidir.");
+        throw SystemException("Not girisi icin agirlik toplami tam 100 olmalidir.");
     }
 
-    // her öğrenci için değerlendirme sayısı kadar 0.0 başlangıç notu aç
+    // her ogrenci icin degerlendirme sayisi kadar 0.0 baslangic notu ac
     for (Enrollment& rec : enrollments) {
         rec.resizeScores(assessments.size());
     }
@@ -196,37 +196,37 @@ void Course::startGrading() {
 
 void Course::enterScore(int studentID, int index, double score) {
     if (status != CourseStatus::Grading) {
-        throw runtime_error("Not girisi sadece Grading durumunda yapilir.");
+        throw SystemException("Not girisi sadece Grading durumunda yapilir.");
     }
 
     Enrollment* record = findEnrollment(studentID);
     if (record == nullptr) {
-        throw runtime_error("Ogrenci bu derste kayitli degil.");
+        throw SystemException("Ogrenci bu derste kayitli degil.");
     }
 
     if (index < 0 || index >= static_cast<int>(assessments.size())) {
-        throw out_of_range("Gecersiz degerlendirme indeksi.");
+        throw SystemException("Gecersiz degerlendirme indeksi.");
     }
 
-    // puanın aralık kontrolünü ilgili değerlendirme nesnesi yapar
+    // puanin aralik kontrolunu ilgili degerlendirme nesnesi yapar
     assessments[index]->validateScore(score);
     record->setScore(index, score);
 }
 
-// notları kesinleştirir ve harf notlarını atar (Grading -> Finalized)
+// notlari kesinlestirir ve harf notlarini atar (Grading -> Finalized)
 void Course::finalizeGrades() {
     if (status != CourseStatus::Grading) {
-        throw runtime_error("Kesinlestirme sadece Grading durumunda yapilabilir.");
+        throw SystemException("Kesinlestirme sadece Grading durumunda yapilabilir.");
     }
     if (policy == nullptr) {
-        throw runtime_error("Notlandirma politikasi belirlenmemis.");
+        throw SystemException("Notlandirma politikasi belirlenmemis.");
     }
 
     for (Enrollment& rec : enrollments) {
         double finalAvg = rec.calculateAverage(assessments);
         const vector<double>& studentScores = rec.getScores();
 
-        // baraj/geçme şartı olan değerlendirmeleri tek tek kontrol et
+        // baraj/gecme sarti olan degerlendirmeleri tek tek kontrol et
         bool passedAll = true;
         for (size_t idx = 0; idx < assessments.size(); ++idx) {
             if (!assessments[idx]->isPassing(studentScores[idx])) {
@@ -258,7 +258,7 @@ void Course::printGradeList() const {
         return;
     }
 
-    // başlık satırı: No, Ad Soyad, her değerlendirmenin adı, Ortalama, Harf
+    // baslik satiri: No, Ad Soyad, her degerlendirmenin adi, Ortalama, Harf
     cout << left << setw(8) << "No"
         << setw(20) << "Ad Soyad";
     for (const Assessment* item : assessments) {
