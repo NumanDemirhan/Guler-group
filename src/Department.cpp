@@ -9,6 +9,7 @@
 #include "Student.h"
 #include "Course.h"
 #include "SystemException.h"
+#include "Templates.h"
 #include <iostream>
 
 Department::Department(const std::string& _name) : name(_name) {}
@@ -16,7 +17,7 @@ Department::Department(const std::string& _name) : name(_name) {}
 Department::~Department() {
 	for (size_t i = 0; i < users.size(); i++) {
 		delete users[i];
-		users[i] = nullptr; // Dangling pointer olusmasýn diye
+		users[i] = nullptr; // Dangling pointer olusmasï¿½n diye
 	}
 	users.clear();
 
@@ -69,19 +70,18 @@ User* Department::login(const std::string& user, const std::string& pass) const 
 }
 
 Course* Department::findCourse(int courseID) const {
-	for (size_t i = 0; i < courses.size(); i++) {
-		if (courses[i] != nullptr && courses[i]->getID() == courseID) {
-			return courses[i];
-		}
+	Course* course = findById(courses, courseID);
+	if (course == nullptr) {
+		throw SystemException("Ders bulunamadi!");
 	}
-	throw SystemException("Ders bulunamadi!");
+	return course;
 }
 
 void Department::enroll(Student* s, int courseID) {
 	if (s == nullptr) {
 		throw SystemException("Gecersiz ogrenci!");
 	}
-	Course* course = findCourse(courseID);//Burada ekstradan hata fýrlatmýyoruz çünkü findcourse içierisinde zaten var
+	Course* course = findCourse(courseID);//Burada ekstradan hata fï¿½rlatmï¿½yoruz ï¿½ï¿½nkï¿½ findcourse iï¿½ierisinde zaten var
 	if (totalCredits(s->getID()) + course->getCredits() > s->getMaxCredits()) {
 		throw SystemException("Kredi limiti asildi! Derse kayit yapilamadi.");
 	}

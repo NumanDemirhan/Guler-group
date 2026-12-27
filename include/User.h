@@ -21,11 +21,11 @@ public:
 	int getID()const;
 	std::string getName()const;
 	std::string getUsername()const;
-	//getPassword fonksiyonu eklememe sebebim Allttaki checkAccount fonksiyonununda kullanmamdýr ekstradan get olarak acmýyorum þifreleri.
+	//getPassword fonksiyonu eklememe sebebim Allttaki checkAccount fonksiyonununda kullanmamdï¿½r ekstradan get olarak acmï¿½yorum ï¿½ifreleri.
 
 	
 	// Set Functions
-	//Burada setID fonksiyonu eklemedim çünkü herkesin kendi ID si var ekstradan eklerken bunlarýn cakýsma ihtimalinden dolayý eklenmemiþtir.
+	//Burada setID fonksiyonu eklemedim ï¿½ï¿½nkï¿½ herkesin kendi ID si var ekstradan eklerken bunlarï¿½n cakï¿½sma ihtimalinden dolayï¿½ eklenmemiï¿½tir.
 	void setName(const std::string& NewName);
 	void setUsername(const std::string& NewUsername);
 	void setPassword(const std::string& NewPassword);
@@ -40,7 +40,7 @@ public:
 
 
 	//Destructor
-	virtual ~User();
+	virtual ~User() = default;
 };
 
 #endif 
