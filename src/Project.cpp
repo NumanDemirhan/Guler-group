@@ -24,5 +24,5 @@ double Project::getMaxScore() const {
 
 double Project::contribution(double score) const { //score bonusla birlikte olabileceði sýnýra göre hesaplanýr
     validateScore(score);
-    return score * getWeight();
+    return (getWeight() * score) / 100.0;
 }
