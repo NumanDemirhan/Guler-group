@@ -4,7 +4,7 @@
 #include <string>
 /*
 * Dosya : Instructor.h
-* Yazar : Eren Vatansevdim
+* Yazar : Numan Demirhan
 * Tarih : 26.12.2026
 * Aciklama : Ogretim elemani sinifi ve 8 secenekli yonetim menusu bildirimi.
 */
