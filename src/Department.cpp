@@ -108,7 +108,7 @@ void Department::printStudentGrades(int studentID) const {
 	for (size_t i = 0; i < courses.size(); i++) {
 		if (courses[i] != nullptr && courses[i]->isStudentEnrolled(studentID)) {
 			found = true;
-			courses[i]->printProperties();
+			courses[i]->printStudentGrade(studentID);
 		}
 	}
 	if (!found) {
