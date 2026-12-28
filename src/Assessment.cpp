@@ -12,8 +12,8 @@ Assessment::Assessment(const std::string& n, double w) : name(n), weight(w) {
     if (n.empty()) {
         throw SystemException("Degerlendirme adi bos olamaz.");
     }
-    if (w <= 0.0 || w > 1.0) {
-        throw SystemException("Agirlik 0 ile 1 arasinda olmalidir. (0 gecerli degildir)");
+    if (w <= 0.0 || w > 100.0) {
+        throw SystemException("Agirlik 0 ile 100 arasinda olmalidir. (0 gecerli degildir)");
     }
 }
 
