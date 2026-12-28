@@ -24,7 +24,6 @@ Department::~Department() {
 	for (size_t i = 0; i < courses.size(); i++) {
 		delete courses[i];
 		courses[i] = nullptr;
-
 	}
 	courses.clear();
 }
@@ -82,7 +81,7 @@ void Department::enroll(Student* s, int courseID) {
 		throw SystemException("Gecersiz ogrenci!");
 	}
 	Course* course = findCourse(courseID);//Burada ekstradan hata f�rlatm�yoruz ��nk� findcourse i�ierisinde zaten var
-	if (totalCredits(s->getID()) + course->getCredits() > s->getMaxCredits()) {
+	if (totalCredits(s->getID()) + course->getCredits() > s->getMaxCredits()) {//Burada limit kontrolu yapıyoruz maxCreditten fazla olmasın diye.
 		throw SystemException("Kredi limiti asildi! Derse kayit yapilamadi.");
 	}
 	course->enroll(s);
