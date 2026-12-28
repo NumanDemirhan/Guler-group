@@ -6,26 +6,25 @@
 
 #include "Student.h"
 #include "Department.h"
+#include "InputHelper.h"
+#include "Menu.h"
+#include "Templates.h"
 #include <iostream>
-#include <stdexcept>
-#include <string>
 
 Student::Student(int _userID, const std::string& _name, const std::string& _username,
 	const std::string& _password, int _maxCredits)
 	: User(_userID, _name, _username, _password), maxCredits(_maxCredits) {
-	if (_maxCredits <= 0) {
-		throw std::invalid_argument("Maksimum kredi pozitif olmalidir!");
-	}
+	validatePositive(_maxCredits, "Maksimum kredi");
 }
 
+// Get Function
 int Student::getMaxCredits() const {
 	return maxCredits;
 }
 
+// Set Function
 void Student::setMaxCredits(int newMaxCredits) {
-	if (newMaxCredits <= 0) {
-		return;
-	}
+	validatePositive(newMaxCredits, "Maksimum kredi");
 	maxCredits = newMaxCredits;
 }
 
@@ -34,80 +33,43 @@ std::string Student::getRole() const {
 }
 
 void Student::showMenu(Department& dept) {
-	while (true) {
-		std::string userChoice;
-		std::cout << "\n----- Ogrenci Menusu -----\n"
-			<< "1. Dersleri listele\n"
-			<< "2. Derse kaydol\n"
-			<< "3. Dersi birak\n"
-			<< "4. Derslerimi ve notlarimi goster\n"
-			<< "5. Oturumu kapat\n"
-			<< "Seciminiz: ";
+	Menu menu("Ogrenci Menusu");
 
-		if (!std::getline(std::cin, userChoice)) {
-			break;
-		}
-		if (userChoice.empty()) {
-			continue;
-		}
+	menu.addItem("Dersleri listele", [&dept]() {
+		dept.listCourses();
+	});
 
-		if (userChoice == "1") {
-			dept.listCourses();
-		}
-		else if (userChoice == "2") {
-			std::cout << "Ders kimligi: ";
-			std::string idInput;
-			if (!std::getline(std::cin, idInput)) {
-				break;
-			}
-			try {
-				int courseID = std::stoi(idInput);
-				dept.enroll(this, courseID);
-				std::cout << "Derse kaydoldunuz. Toplam kredi: "
-					<< dept.totalCredits(getID()) << "/" << maxCredits << '\n';
-			}
-			catch (const std::invalid_argument&) {
-				std::cout << "Hata: Gecersiz ders kimligi girdiniz.\n";
-			}
-			catch (const std::exception& e) {
-				std::cout << "Hata: " << e.what() << '\n';
-			}
-		}
-		else if (userChoice == "3") {
-			std::cout << "Birakmak istediginiz ders kimligi: ";
-			std::string idInput;
-			if (!std::getline(std::cin, idInput)) {
-				break;
-			}
-			try {
-				int courseID = std::stoi(idInput);
-				dept.dropCourse(getID(), courseID);
-				std::cout << "Dersten ayrildiniz. Toplam kredi: "
-					<< dept.totalCredits(getID()) << "/" << maxCredits << '\n';
-			}
-			catch (const std::invalid_argument&) {
-				std::cout << "Hata: Gecersiz ders kimligi girdiniz.\n";
-			}
-			catch (const std::exception& e) {
-				std::cout << "Hata: " << e.what() << '\n';
-			}
-		}
-		else if (userChoice == "4") {
-			dept.printStudentGrades(getID());
-		}
-		else if (userChoice == "5") {
-			std::cout << "Oturum kapatiliyor...\n";
-			return;
-		}
-		else {
-			std::cout << "Gecersiz secim! Lutfen 1-5 arasinda bir deger giriniz.\n";
-		}
-	}
+	menu.addItem("Derse kaydol", [this, &dept]() {
+		std::cout << "Ders kimligi: ";
+		int courseID = InputHelper::readInt();
+		dept.enroll(this, courseID);
+		std::cout << "Derse kaydoldunuz. Toplam kredi: "
+			<< dept.totalCredits(getID()) << "/" << maxCredits << "\n";
+	});
+
+	menu.addItem("Dersi birak", [this, &dept]() {
+		std::cout << "Birakmak istediginiz ders kimligi: ";
+		int courseID = InputHelper::readInt();
+		dept.dropCourse(getID(), courseID);
+		std::cout << "Dersten ayrildiniz. Toplam kredi: "
+			<< dept.totalCredits(getID()) << "/" << maxCredits << "\n";
+	});
+
+	menu.addItem("Derslerimi ve notlarimi goster", [this, &dept]() {
+		dept.printStudentGrades(getID());
+	});
+
+	menu.addItem("Oturumu kapat", [&menu]() {
+		std::cout << "Oturum kapatiliyor...\n";
+		menu.stop();
+	});
+
+	menu.run();
 }
 
 void Student::printProperties() const {
 	std::cout << "Ogrenci No: " << getID()
 		<< " | Ad Soyad: " << getName()
 		<< " | Kullanici Adi: " << getUsername()
-		<< " | Maksimum Kredi: " << maxCredits << '\n';
+		<< " | Maksimum Kredi: " << maxCredits << std::endl;
 }
