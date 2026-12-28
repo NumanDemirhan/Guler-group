@@ -3,9 +3,6 @@
  * Yazar   : Numan Demirhan
  * Tarih   : 27.12.2026
  * Aciklama: GradingPolicy, LetterGrading ve PassFailGrading siniflari icin basit test programi.
- *
- * Derleme :
- *   g++ -std=c++17 -Wall -Wextra -Iinclude tests/test_grading_policy.cpp src/GradingPolicy.cpp src/LetterGrading.cpp src/PassFailGrading.cpp -o test_grading_policy.exe
  */
 
 #include "GradingPolicy.h"

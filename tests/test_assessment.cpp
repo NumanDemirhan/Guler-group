@@ -1,13 +1,9 @@
 /*
  * Dosya   : test_assessment.cpp
  * Yazar   : Numan Demirhan
- * Tarih   : 27.12.2026
+ * Tarih   : 28.12.2026
  * Aciklama: Assessment, Exam, Homework ve Project siniflari icin basit test programi.
- *
- * Derleme :
- *   g++ -std=c++17 -Wall -Wextra -Iinclude tests/test_assessment.cpp src/Assessment.cpp src/Exam.cpp src/Homework.cpp src/Project.cpp src/SystemException.cpp -o test_assessment.exe
  */
-
 #include "Assessment.h"
 #include "Exam.h"
 #include "Homework.h"
