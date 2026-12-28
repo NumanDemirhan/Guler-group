@@ -72,6 +72,7 @@ public:
     void finalizeGrades();
 
     void printGradeList() const;
+    void printStudentGrade(int studentID) const; // öğrencinin kendi ders notlarını göstermesi için
     void printProperties() const;
 };
 
