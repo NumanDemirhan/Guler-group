@@ -289,6 +289,51 @@ void Course::printGradeList() const {
     }
 }
 
+// ogrencinin bu dersteki kendi notlarini, ortalamasini ve harf notunu yazdirir
+void Course::printStudentGrade(int studentID) const {
+    const Enrollment* rec = findEnrollment(studentID);
+    if (rec == nullptr) {
+        cout << "Ogrenci bu derse kayitli degil." << endl;
+        return;
+    }
+
+    string statusText = "Acik";
+    if (status == CourseStatus::Grading) {
+        statusText = "Not Girisi";
+    }
+    else if (status == CourseStatus::Finalized) {
+        statusText = "Kesinlesti";
+    }
+
+    cout << "[" << courseID << "] " << name
+        << " (" << credits << " kredi) - Durum: " << statusText << endl;
+
+    if (status == CourseStatus::Open) {
+        cout << "  Not girisi henuz baslamadi." << endl;
+        return;
+    }
+
+    const vector<double>& studentScores = rec->getScores();
+    cout << fixed << setprecision(2) << "  Notlar: ";
+    for (size_t idx = 0; idx < assessments.size(); ++idx) {
+        double val = (idx < studentScores.size()) ? studentScores[idx] : 0.0;
+        cout << assessments[idx]->getName() << ": " << val;
+        if (idx + 1 < assessments.size()) {
+            cout << " | ";
+        }
+    }
+    cout << endl;
+
+    if (status == CourseStatus::Finalized) {
+        string shownGrade = rec->getLetterGrade().empty() ? "-" : rec->getLetterGrade();
+        cout << "  Ortalama: " << rec->getAverage()
+            << " | Harf Notu: " << shownGrade << endl;
+    }
+    else {
+        cout << "  Ortalama: - | Harf Notu: - (Henuz kesinlesmedi)" << endl;
+    }
+}
+
 void Course::printProperties() const {
     string stateLabel = "Open";
     if (status == CourseStatus::Grading) {
