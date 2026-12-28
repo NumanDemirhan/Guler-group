@@ -20,6 +20,6 @@ double Homework::getMaxScore() const {
 
 double Homework::contribution(double score) const {
     validateScore(score);
-    return (score / maxScore) * 100.0 * getWeight(); //max skora göre oraný alýnýp 100 üstünden puaný hesaplanýr
+    return (getWeight() * score) / maxScore; //max skora göre oraný alýnýp 100 üstünden puaný hesaplanýr
                                                     //getweight asessmenttan çaðýrýlýr ve nihai etkisi hesaplanýp döndürülür
 }

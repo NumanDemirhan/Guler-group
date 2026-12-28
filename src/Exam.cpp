@@ -24,7 +24,7 @@ double Exam::getMaxScore() const {
 
 double Exam::contribution(double score) const {
     validateScore(score);
-    return score * getWeight(); //Aðýrlýðýna göre etkisi hesaplanýyo
+    return (getWeight() * score) / 100.0; //Aðýrlýðýna göre etkisi hesaplanýyo
 }
 
 bool Exam::isPassing(double score) const {
