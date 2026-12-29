@@ -63,7 +63,6 @@ void Student::showMenu(Department& dept) {
 		std::cout << "Oturum kapatiliyor...\n";
 		menu.stop();
 	});
-
 	menu.run();
 }
 

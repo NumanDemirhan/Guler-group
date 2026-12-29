@@ -21,8 +21,8 @@ public:
 	void setMaxCredits(int newMaxCredits);
 
 	// User sinifindan override edilen fonksiyonlar
-	std::string getRole() const override;          // Kullanici rolunu ("Student") dondurur.
-	void showMenu(Department& dept) override;      // Ogrenci menusu islemlerini yonetir.
-	void printProperties() const override;         // Ogrenci bilgilerini ekrana yazdirir.
+	std::string getRole() const override;// Kullanici rolunu "Student" dondurur.
+	void showMenu(Department& dept) override;// Ogrenci menusu islemlerini yonetir.
+	void printProperties() const override;// Ogrenci bilgilerini ekrana yazdirir.
 };
 #endif // STUDENT_H
